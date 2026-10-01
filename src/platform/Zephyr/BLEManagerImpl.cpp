@@ -842,7 +842,7 @@ CHIP_ERROR BLEManagerImpl::SendIndication(BLE_CONNECTION_OBJECT conId, const Chi
     VerifyOrExit(IsSubscribed(conId) == true, err = CHIP_ERROR_INVALID_ARGUMENT);
 
     ChipLogDetail(DeviceLayer, "Sending indication for CHIPoBLE TX characteristic (ConnId %02x, len %u)", index,
-                  pBuf->DataLength());
+                  static_cast<unsigned>(pBuf->DataLength()));
 
     params->uuid = nullptr;
     params->attr = &sChipoBleAttributes[kCHIPoBLE_CCC_AttributeIndex];
